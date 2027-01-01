@@ -3,14 +3,14 @@
 # %% auto #0
 __all__ = ['LeanModel', 'load', 'same_as_model2vec']
 
-# %% ../nbs/02_encoder.ipynb #07e60f33
+# %% #07e60f33
 import json, inspect, numpy as np
 from pathlib import Path
 from fastcore.all import ifnone, patch
 from .core import log, resolve, model_files, st_map
 from .unigram import tokenizer, Unigram
 
-# %% ../nbs/02_encoder.ipynb #bf662691
+# %% #bf662691
 class LeanModel:
     "A stand-in for model2vec's `StaticModel` that maps its table, and a Unigram vocabulary, from files instead of loading them."
     def __init__(self, folder, normalize=None, lean=True, shared=True):
@@ -45,7 +45,7 @@ class LeanModel:
     def __repr__(self):
         return f"{type(self).__name__}({str(self.folder)!r}, {len(self.embedding)}×{self.dim} {self.embedding_dtype}, {'unigram' if self.lean else 'tokenizers'})"
 
-# %% ../nbs/02_encoder.ipynb #6fb7680d
+# %% #6fb7680d
 def _batches(xs, bs): return (xs[i:i + bs] for i in range(0, len(xs), bs))
 
 @patch
@@ -103,7 +103,7 @@ def encode_as_sequence(self:LeanModel, sentences, max_length=None, batch_size=10
     out = [self._rows(o) if o else np.zeros((0, self.dim)) for b in _batches(xs, batch_size) for o in self.tokenize(b, max_length)]
     return out[0] if one else out
 
-# %% ../nbs/02_encoder.ipynb #e91068cb
+# %% #e91068cb
 def load(path, normalize=None, token=None, subfolder=None, force_download=False, lean=True, shared=True, fallback=True):
     "Load `path` as a `LeanModel`, falling back to model2vec's `StaticModel` with a warning unless `fallback=False`."
     try: return LeanModel.from_pretrained(path, token=token, normalize=normalize, subfolder=subfolder, force_download=force_download, lean=lean, shared=shared)
@@ -115,7 +115,7 @@ def load(path, normalize=None, token=None, subfolder=None, force_download=False,
             return StaticModel.from_pretrained(path, token=token, normalize=normalize, subfolder=subfolder, force_download=force_download)
         except Exception as e2: raise e from e2
 
-# %% ../nbs/02_encoder.ipynb #c807791f
+# %% #c807791f
 def same_as_model2vec(path, txts=None, max_length=512, seq=200):
     "Compare `load(path)` with model2vec on `txts`, default `corpus()`, returning a dict of the checks."
     from model2vec import StaticModel
