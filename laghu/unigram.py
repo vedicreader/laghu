@@ -5,7 +5,7 @@ __all__ = ['UNK_PENALTY', 'WORD_CACHE', 'WORD_LEN', 'VOCAB_MAGIC', 'VOCAB_VERSIO
            'read_vocab', 'viterbi', 'cache_dir', 'vocab_paths', 'csr_trie', 'write_vocab', 'Vocab', 'shared_vocab',
            'viterbi_trie', 'compatible', 'Added', 'Unigram', 'HFTok', 'tokenizer']
 
-# %% ../nbs/01_unigram.ipynb #d9193c51
+# %% #d9193c51
 import json, re, os, sys, mmap, struct, zlib, hashlib, tempfile, subprocess, importlib.util, tokenizers, numpy as np
 from array import array
 from contextlib import contextmanager
@@ -19,7 +19,7 @@ except ImportError: fcntl = None
 try: import laghu_rs
 except ImportError: laghu_rs = None
 
-# %% ../nbs/01_unigram.ipynb #60cb7473
+# %% #60cb7473
 _ENTRY = re.compile(rb'\s*\[\s*"((?:[^"\\]|\\.)*)"\s*,\s*([^\],\s]+)\s*\]\s*(,?)')
 _CLOSE = re.compile(rb'\s*\]')
 
@@ -40,7 +40,7 @@ def read_vocab(fn):
         ids, scores, v0, v1 = _vocab(t, fn)
         return ids, scores, json.loads(t[:v0] + t[v1:])
 
-# %% ../nbs/01_unigram.ipynb #e3c950b2
+# %% #e3c950b2
 UNK_PENALTY = 10.0
 WORD_CACHE, WORD_LEN = 2**16, 32   # pre-tokens cached per Unigram, and the longest one cached
 
@@ -80,7 +80,7 @@ def viterbi(s, ids, scores, reach, unk_id, unk_score, byte_fallback=False):
             if best[i + 1] is None or c > best[i + 1]: best[i + 1], start[i + 1], tid[i + 1] = c, i, unk_id
     return _path(s, start, tid, ids, unk_id, byte_fallback)
 
-# %% ../nbs/01_unigram.ipynb #207f2019
+# %% #207f2019
 VOCAB_MAGIC, VOCAB_VERSION = b'LAGHUVOC', 2
 _HDR = struct.Struct('<8sIIIiQQQQQdI')   # magic, version, pieces in the trie, longest piece, id of '' or -1, source size and mtime_ns, vocabulary span, trie bytes, lowest score, CRC-32 of the rest
 _CSR = struct.Struct('<8sII')   # magic, byte-trie nodes, byte-trie edges
@@ -231,7 +231,7 @@ def viterbi_trie(s, v, unk_id, unk_score, byte_fallback=False):
             if best[i + 1] is None or c > best[i + 1]: best[i + 1], start[i + 1], tid[i + 1] = c, i, unk_id
     return _path(s, start, tid, v, unk_id, byte_fallback)
 
-# %% ../nbs/01_unigram.ipynb #a88855f9
+# %% #a88855f9
 PROBE = [s for s in ODD if len(s) < 10_000]   # texts `Unigram._rs_pre` and `HFTok._rust` check laghu_rs on, a few milliseconds' worth
 WS = frozenset('\t\n\x0b\x0c\r \x85\xa0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a\u2028\u2029\u202f\u205f\u3000')   # Rust's char::is_whitespace
 
@@ -406,7 +406,7 @@ class Unigram:
         "The vocabulary as `Tokenizer.get_vocab()` gives it, added tokens included."
         return {**(self.ids if self.mapped is None else self.mapped.dict()), **self.added}
 
-# %% ../nbs/01_unigram.ipynb #4946b03a
+# %% #4946b03a
 class HFTok:
     "A `tokenizers` tokenizer with the attributes model2vec reads, encoding a BERT WordPiece pipeline by `laghu_rs` when it can."
     def __init__(self, fn, rust=True):

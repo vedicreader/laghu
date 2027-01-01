@@ -3,11 +3,11 @@
 # %% auto #0
 __all__ = ['footprint', 'measure', 'check', 'row', 'same', 'table', 'chunks', 'speed', 'vocab_cost']
 
-# %% ../nbs/03_bench.ipynb #630431fe
+# %% #630431fe
 import json, sys, os, ctypes, platform, subprocess
 from fastcore.all import AttrDict
 
-# %% ../nbs/03_bench.ipynb #ad5d5182
+# %% #ad5d5182
 def footprint():
     "The resident, private and peak memory of this process, in MB."
     if platform.system() == 'Darwin':
@@ -18,7 +18,7 @@ def footprint():
     mb = lambda k: int(kv[k].split()[0]) / 1024
     return AttrDict(rss=mb('VmRSS'), private=mb('RssAnon'), peak=mb('VmHWM'))
 
-# %% ../nbs/03_bench.ipynb #b4cc8766
+# %% #b4cc8766
 _PROBE = '''
 import json, time
 from laghu.bench import footprint
@@ -65,7 +65,7 @@ def row(path, n_check=3000, n_speed=2000):
     r.m2v, r.lg = measure(path, 'model2vec', n_speed), measure(path, 'laghu', n_speed)
     return r
 
-# %% ../nbs/03_bench.ipynb #33c0bdb7
+# %% #33c0bdb7
 def same(r): return all(r[k] for k in ('ids', 'dtype', 'f32', 'f16', 'exact', 'seq', 'median', 'unk', 'tokens'))
 
 def table(rows):
@@ -79,7 +79,7 @@ def table(rows):
                 f"{r.m2v.texts / r.m2v.encode_s:,.0f} → {r.lg.texts / r.lg.encode_s:,.0f} |")
     return hd + '\n'.join(map(ln, rows))
 
-# %% ../nbs/03_bench.ipynb #99d27a1a
+# %% #99d27a1a
 def chunks(n=4000, size=500):
     "`n` texts of `size` characters cut from `corpus(2000)` joined by spaces, repeated as needed."
     from laghu.core import corpus

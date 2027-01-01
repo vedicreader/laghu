@@ -22,7 +22,7 @@ classifiers = [
 dependencies = [
     "fastcore>=1.8",
     "numpy>=1.24",
-    "tokenizers>=0.20",
+    "tokenizers>=0.20,<1",
     "huggingface-hub>=0.24",
     "marisa-trie>=1.2",
 ]
@@ -30,18 +30,15 @@ dependencies = [
 [project.optional-dependencies]
 fallback = ["model2vec>=0.9,<0.10"]
 rust = ["laghu-rs>=0.2.3; python_version >= '3.11'"]
-dev = ["ipykernel>=7.3.0", "model2vec>=0.9,<0.10", "nbdev>=3.3.14", "notebook>=7.6.3"]
+dev = ["ipykernel>=7.3.0", "model2vec>=0.9,<0.10", "fastship>=0.1.56; python_version >= '3.11'", "notebook>=7.6.3"]
 
 [project.urls]
 Repository = "https://github.com/vedicreader/laghu"
 Documentation = "https://vedicreader.github.io/laghu/"
 
-[project.entry-points.nbdev]
+
+[project.entry-points.fastship]
 laghu = "laghu._modidx:d"
-
-[tool.nbdev]
-tst_flags = "slow"
-
 [tool.hatch.build.targets.wheel]
 packages = ["laghu"]
 
@@ -51,5 +48,15 @@ include = ["/laghu", "/README.md", "/pyproject.toml"]
 [tool.hatch.version]
 path = "laghu/__init__.py"
 
+[tool.fastship]
+ship-path = "nbs"
+tst-flags = "slow"
+math = "dollars"
+title = "laghu"
+site-url = "https://vedicreader.github.io/laghu"
+description = "model2vec static models in a fraction of the memory, with the same vectors"
+open-graph = true
+twitter-card = true
+toc = true
 [dependency-groups]
 dev = ["laghu[dev]"]
